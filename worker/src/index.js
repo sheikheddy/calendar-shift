@@ -12,6 +12,11 @@ export const SLEEP_EVENT_NAMES = ['sleep', 'wake', 'wakeup', 'wake up', 'bedtime
 export const PRAYER_EVENT_NAMES = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'prayer', 'salah', 'salat'];
 
 export default {
+  // Cron fallback: runs even if Oura's webhook never arrives
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(processCalendarShift(env));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
@@ -77,6 +82,52 @@ export default {
       authUrl.searchParams.set('access_type', 'offline');
       authUrl.searchParams.set('prompt', 'consent');
       return Response.redirect(authUrl.toString(), 302);
+    }
+
+    // Oura OAuth flow
+    if (url.pathname === '/auth/oura') {
+      const redirectUri = `${url.origin}/auth/oura/callback`;
+      const authUrl = new URL('https://cloud.ouraring.com/oauth/authorize');
+      authUrl.searchParams.set('client_id', env.OURA_CLIENT_ID);
+      authUrl.searchParams.set('redirect_uri', redirectUri);
+      authUrl.searchParams.set('response_type', 'code');
+      authUrl.searchParams.set('scope', 'personal daily');
+      return Response.redirect(authUrl.toString(), 302);
+    }
+
+    if (url.pathname === '/auth/oura/callback') {
+      const code = url.searchParams.get('code');
+      if (!code) {
+        return new Response('Missing code', { status: 400 });
+      }
+
+      const redirectUri = `${url.origin}/auth/oura/callback`;
+      const response = await fetch('https://api.ouraring.com/oauth/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'authorization_code',
+          code,
+          client_id: env.OURA_CLIENT_ID,
+          client_secret: env.OURA_CLIENT_SECRET,
+          redirect_uri: redirectUri
+        })
+      });
+
+      if (!response.ok) {
+        const error = await response.text();
+        return new Response(`Token exchange failed: ${error}`, { status: 500 });
+      }
+
+      const tokens = await response.json();
+      if (tokens.expires_in) {
+        tokens.expires_at = Date.now() / 1000 + tokens.expires_in;
+      }
+
+      await env.TOKENS.put('oura_token', JSON.stringify(tokens));
+      return new Response('Oura authorized! You can close this window.', {
+        headers: { 'Content-Type': 'text/html' }
+      });
     }
 
     if (url.pathname === '/auth/google/callback') {
@@ -151,6 +202,7 @@ async function handleDebug(env, dateParam) {
       // Show query params for debugging
       const { startStr, endStr, localDate } = getDayBoundariesInTimezone(timeZone, dateParam);
       debug.query = { timeMin: startStr, timeMax: endStr, localDate };
+      debug.shiftDone = await env.TOKENS.get(`shift_done:${localDate}`, 'json');
 
       // Get today's events - also capture raw response for debugging
       const eventsResponse = await getTodaysEventsRaw(accessToken, timeZone, dateParam);
@@ -277,6 +329,20 @@ async function processCalendarShift(env, manualOffsetMinutes = null, dateParam =
 
     // Get events for target day
     const { localDate } = getDayBoundariesInTimezone(timeZone, dateParam);
+
+    // Automatic runs (webhook/cron) must be idempotent and same-day only
+    if (manualOffsetMinutes === null) {
+      const alreadyDone = await env.TOKENS.get(`shift_done:${localDate}`);
+      if (alreadyDone) {
+        console.log(`Shift already completed for ${localDate} - skipping`);
+        return;
+      }
+      if (!isWakeOnDate(actualWake, localDate, timeZone)) {
+        console.log(`Wake time ${actualWake.toISOString()} is not from ${localDate} - ring not synced yet, skipping`);
+        return;
+      }
+    }
+
     const events = await getTodaysEvents(accessToken, timeZone, dateParam);
     console.log(`Found ${events.length} events for ${localDate}`);
 
@@ -295,6 +361,7 @@ async function processCalendarShift(env, manualOffsetMinutes = null, dateParam =
 
     if (offsetMinutes <= 0 && manualOffsetMinutes === null) {
       console.log('Woke up on time or early - no shifting needed');
+      await markShiftDone(env, localDate, { offsetMinutes, shifted: 0, skipped: 0 });
       return;
     }
 
@@ -353,9 +420,33 @@ async function processCalendarShift(env, manualOffsetMinutes = null, dateParam =
 
     console.log(`Done! Shifted: ${shifted}, Skipped: ${skipped}`);
 
+    if (manualOffsetMinutes === null) {
+      await markShiftDone(env, localDate, { offsetMinutes, shifted, skipped });
+    }
+
   } catch (error) {
     console.error('Calendar shift error:', error);
   }
+}
+
+/**
+ * Check if a wake time falls on the given local date in the calendar timezone
+ */
+export function isWakeOnDate(wakeTime, localDate, timeZone) {
+  if (!wakeTime) return false;
+  const wakeDate = wakeTime.toLocaleDateString('en-CA', { timeZone });
+  return wakeDate === localDate;
+}
+
+/**
+ * Record that the automatic shift ran for a given day (dedupes webhook + cron)
+ */
+async function markShiftDone(env, localDate, result) {
+  await env.TOKENS.put(
+    `shift_done:${localDate}`,
+    JSON.stringify({ ...result, at: new Date().toISOString() }),
+    { expirationTtl: 172800 }
+  );
 }
 
 /**

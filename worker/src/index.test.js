@@ -9,6 +9,7 @@ import {
   calculateOffset,
   handleVerification,
   handleWebhook,
+  isWakeOnDate,
 } from './index.js';
 
 describe('SLEEP_EVENT_NAMES', () => {
@@ -544,5 +545,29 @@ describe('handleWebhook', () => {
 
     const response = await handleWebhook(request, mockEnv, mockCtx);
     expect(response.status).toBe(500);
+  });
+});
+
+describe('isWakeOnDate', () => {
+  it('should return false for null wake time', () => {
+    expect(isWakeOnDate(null, '2026-07-13', 'America/New_York')).toBe(false);
+  });
+
+  it('should return true when wake time is on the target date in the timezone', () => {
+    // 09:30 EDT on July 13 = 13:30 UTC
+    const wake = new Date('2026-07-13T13:30:00Z');
+    expect(isWakeOnDate(wake, '2026-07-13', 'America/New_York')).toBe(true);
+  });
+
+  it('should return false when wake time is from the previous day', () => {
+    const wake = new Date('2026-07-12T12:00:00Z');
+    expect(isWakeOnDate(wake, '2026-07-13', 'America/New_York')).toBe(false);
+  });
+
+  it('should handle UTC date rolling over to previous local date', () => {
+    // 01:00 UTC on July 14 = 21:00 EDT on July 13
+    const wake = new Date('2026-07-14T01:00:00Z');
+    expect(isWakeOnDate(wake, '2026-07-13', 'America/New_York')).toBe(true);
+    expect(isWakeOnDate(wake, '2026-07-14', 'America/New_York')).toBe(false);
   });
 });

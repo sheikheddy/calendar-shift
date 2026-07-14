@@ -12,3 +12,8 @@ id = "c32faee297324dd9a873dcef3a02a5ea"
 
 [vars]
 VERIFICATION_TOKEN = "calendar-shift-webhook-secret"
+
+# Fallback if the Oura webhook never fires: every 30 min, 10:00-16:30 UTC
+# (6:00-12:30 EDT / 5:00-11:30 EST). Dedupe via shift_done KV marker.
+[triggers]
+crons = ["*/30 10-16 * * *"]
