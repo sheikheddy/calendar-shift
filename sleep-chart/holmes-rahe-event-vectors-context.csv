@@ -1,0 +1,44 @@
+event_id,event,mean_value,scenario_1,scenario_2,scenario_3,scenario_4,scenario_5,scenario_6,scenario_7,scenario_8
+1,Death of spouse,100,0,0,0,0,0,0,0,0
+2,Divorce,73,0,0,0,0,0,0,0,0
+3,Marital Separation from mate,65,0,0,0,0,0,0,0,0
+4,Detention in jail or other institution,63,0,0,0,0,0,0,0,0
+5,Death of a close family member,63,0,0,0,0,0,0,0,0
+6,Major personal injury or illness,53,0,0,0,0,0,0,0,0
+7,Marriage,50,0,0,0,0,0,0,0,0
+8,Being fired at work,47,0,0,0,0,0,0,0,0
+9,Marital reconciliation with mate,45,0,0,0,0,0,0,0,0
+10,Retirement from work,45,0,0,0,0,0,0,0,0
+11,Major change in the health or behavior of a family member,44,0,0,0,0,0,0,0,0
+12,Pregnancy,40,0,0,0,0,0,0,0,0
+13,Sexual Difficulties,39,0,0,0,0,0,0,0,0
+14,"Gaining a new family member (birth. adoption, older adult moving in, etc.)",39,0,0,0,0,0,0,0,0
+15,Major business readjustment,39,0,0,0,0,0,0,0,0
+16,Major change in financial state,38,0,0,0,0,0,0,1,0
+17,Death of a close friend,37,0,0,0,0,0,0,0,0
+18,Changing to a different line of work,36,0,0,0,0,0,0,0,0
+19,"Major change in the number of arguments w/spouse (regarding child rearing, personal habits, etc.)",35,0,0,0,0,0,0,0,0
+20,"Taking on a mortgage (for home, business, etc.)",31,0,0,0,0,0,0,0,0
+21,Foreclosure on a mortgage or loan,30,0,0,0,0,0,0,0,0
+22,"Major change in responsibilities at work (promotion, demotion, etc.)",29,0,0,0,0,0,0,0,0
+23,"Son or daughter leaving home (marriage, attending college, joined military)",29,0,0,0,0,0,0,0,0
+24,In-law troubles,29,0,0,0,0,0,0,0,0
+25,Outstanding personal achievement,28,0,0,0,0,0,0,0,0
+26,Spouse beginning or ceasing work outside the home,26,0,0,0,0,0,0,0,0
+27,Beginning or ceasing formal schooling,26,0,0,0,1,0,0,0,0
+28,"Major change in living condition (new home, remodeling, deterioration of neighborhood or home, etc.)",25,0,0,0,0,0,1,0,0
+29,"Revision of personal habits (dress, manners, associations, quitting smoking)",24,0,0,0,0,0,0,0,0
+30,Troubles with the boss,23,0,0,0,0,0,0,0,0
+31,Major changes in working hours or conditions,20,1,0,1,0,0,0,0,0
+32,Changes in residence,20,0,1,0,0,0,0,0,0
+33,Changing to a new school,20,0,0,0,0,0,0,0,0
+34,Major change in usual type and/or amount of recreation,19,0,0,0,0,0,0,0,1
+35,Major change in religious activity (a lot more or a lot less than usual),19,0,0,0,0,0,0,0,0
+36,"Major change in social activities (clubs, movies, visiting, etc.)",18,0,0,0,0,0,0,0,1
+37,"Taking on a loan (car, tv, freezer, etc.)",17,0,0,0,0,0,0,0,0
+38,Major change in sleeping habits (a lot more or a lot less than usual),16,0,0,0,0,0,0,0,0
+39,Major change in number of family get-togethers,15,0,0,0,0,1,0,0,0
+40,"Major change in eating habits (a lot more or less food intake, or very different meal hours or surroundings)",15,0,0,0,0,0,0,0,0
+41,Vacation,13,0,0,0,0,1,0,0,0
+42,Major holidays,12,0,0,0,0,0,0,0,0
+43,"Minor violations of the law (traffic tickets, jaywalking, disturbing the peace, etc.)",11,0,0,0,0,0,0,0,0
