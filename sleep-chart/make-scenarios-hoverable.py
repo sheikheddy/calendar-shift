@@ -22,7 +22,7 @@ for k in range(8):
         monthly = [float(np.mean(v[future.month == m])) for m in range(1, 13)]
         stats.append([float(np.mean(v)), min(monthly), max(monthly)])
     summaries.append(stats)
-payload = {'dates': [d.strftime('%Y-%m-%d') for d in dates], 'panels': panels, 'summaries': summaries, 'plans': [(p, f'2027 mean simulated scores: 06-09 {stats[0][0]:.2f}; 13-17 {stats[1][0]:.2f}; 18-22 {stats[2][0]:.2f}. Not probabilities.') for (p, _, _), stats in zip(plans, summaries)], 'easier': easier}
+payload = {'dates': [d.strftime('%Y-%m-%d') for d in dates], 'panels': panels, 'summaries': summaries, 'plans': [(p, 'Hours in the comparison are imagined, not actual commitments.') for p, _, _ in plans], 'easier': easier}
 img = base64.b64encode(Path('sleep-scenarios-eight-context-2027.png').read_bytes()).decode('ascii')
 data = json.dumps(payload, separators=(',', ':')).replace('</', '<\\/')
 html = r'''<!doctype html>
@@ -42,7 +42,7 @@ table{border-collapse:collapse;background:white;width:100%;font-size:14px}th,td{
 <p class="note">Choose priorities for example fixed availability windows. Lower simulated score means less overlap with that assumed window, all else equal. Equal weights are only a starting example, not your stated priorities. This is not a count of goals achieved, a success probability, or an overall judgment of work, relocation, family, fitness or community. Monthly ranges show that the annual average can hide conflict.</p>
 <div class="weights"><label>Early 06-09 <select class="weight"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label><label>Afternoon 13-17 <select class="weight"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label><label>Evening 18-22 <select class="weight"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label></div>
 <p id="best"></p><table><thead><tr><th>Scenario</th><th>Early mean (monthly range)</th><th>Afternoon mean (monthly range)</th><th>Evening mean (monthly range)</th><th>Weighted mean</th></tr></thead><tbody id="rows"></tbody></table>
-<p><small>Weights: 0 excludes a window; 3 gives it more importance. Scores average 14-day-smoothed synthetic 2027 scores, not exact sleep intervals. The scenario narratives and HR bits were selected post hoc and were not model inputs.</small></p>
+<p><small>Weights: 0 excludes a window; 3 gives it more importance. Scores average 14-day-smoothed synthetic 2027 scores, not exact sleep intervals. The scenario narratives and imagined hours were selected post hoc and were not model inputs.</small></p>
 </main><script>
 const D=__DATA__; const N=D.dates.length; const arrays=D.panels.map(s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))); const fig=document.getElementById('figure'),tip=document.getElementById('tip');
 const title=document.getElementById('tipTitle'),point=document.getElementById('tipPoint'),plan=document.getElementById('tipPlan'),fit=document.getElementById('tipFit');

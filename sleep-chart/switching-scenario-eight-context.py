@@ -122,21 +122,29 @@ for k, (plan, detail, target) in enumerate(plans):
     ax.set_title('Scenario '+str(k+1)+'  |  '+plan.split('\n')[0],loc='left',fontsize=13,fontweight='bold',color='#20323d')
     if col == 0: ax.set_ylabel('Hour',fontsize=10)
     label_x = x + .304
-    fig.text(label_x,y+.114,'2027 mean score',fontsize=13,fontweight='bold',color=accent,va='top')
-    m = [float(np.mean(extensions[k,:,lo:hi])) for lo,hi in [(24,36),(52,68),(72,88)]]
-    detail = f'06-09: {m[0]:.2f}\n13-17: {m[1]:.2f}\n18-22: {m[2]:.2f}'
+    fig.text(label_x,y+.114,'Illustrative overlap',fontsize=13,fontweight='bold',color=accent,va='top')
+    detail = [
+        'If 08:30 start:\nearly-March overlap;\nflexible time may help',
+        'If 16–18 handoff:\nAug–Sep overlap;\nflexible time may help',
+        'If 14–18 calls:\nmidyear overlap;\nasync may help',
+        'If 13–17 events:\nearly-summer overlap;\nflexible hours may help',
+        'If 06–08 block:\nlate-year overlap;\nflexible time may help',
+        'If 08–10 commitment:\nlate-year overlap;\nflexible time may help',
+        'If noon meeting:\nlate-Aug overlap;\nflexible time may help',
+        'Hours not assumed:\ncompare actual hours\nwith late-year band',
+    ][k]
     fig.text(label_x,y+.079,detail,fontsize=11.2,color='#394a59',va='top',linespacing=1.32)
 
 
 
 cax = fig.add_axes([.971,.224,.010,.649])
 fig.colorbar(im,cax=cax,label='Observed fraction / simulated score')
-fig.text(.055,.175,'Window means average all 15-minute scores in each window across the 2027 draw. Bands are 14-day-smoothed, not exact sleep intervals.',fontsize=11,color='#394a59')
+fig.text(.055,.175,'Callouts compare simulated bands with imagined hours; actual commitments may differ.',fontsize=11,color='#394a59')
 fig.text(.055,.158,'Scores are descriptive, not probabilities; plans and hypothetical hours were not model inputs.',fontsize=11,color='#8c3927')
 fig.text(.055,.141,'Travel and time-zone response were not simulated; a move requires a destination, date and clock conversion.',fontsize=11,color='#394a59')
 fig.text(.055,.124,'These are synthetic draws, not observed future stages or scenario probabilities; year-ahead skill is unvalidated.',fontsize=11,color='#394a59')
 fig.text(.055,.107,'Velocity-switching prototype has no separate instantaneous jump component; it underperformed the static baseline on four overlapping 90-day holdouts.',fontsize=11,color='#8c3927')
-fig.text(.055,.090,'Early = 06-09; afternoon = 13-17; evening = 18-22. Higher scores reflect more simulated sleep-band intensity.',fontsize=11,color='#394a59')
+fig.text(.055,.090,'Bands are 14-day smoothed, not exact sleep intervals; higher scores reflect more simulated sleep-band intensity.',fontsize=11,color='#394a59')
 fig.savefig('sleep-scenarios-eight-context-2027.png',dpi=160,facecolor='white')
 fig.savefig('sleep-scenarios-eight-context-2027.svg',facecolor='white')
 print('saved direct callouts')
