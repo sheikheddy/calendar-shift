@@ -29,12 +29,12 @@ event_id,event,mean_value,scenario_1,scenario_2,scenario_3,scenario_4,scenario_5
 28,"Major change in living condition (new home, remodeling, deterioration of neighborhood or home, etc.)",25,0,0,0,0,0,0,0,0
 29,"Revision of personal habits (dress, manners, associations, quitting smoking)",24,0,0,0,0,0,0,0,0
 30,Troubles with the boss,23,0,0,0,0,0,0,0,0
-31,Major changes in working hours or conditions,20,1,1,1,1,0,0,0,0
+31,Major changes in working hours or conditions,20,1,1,1,1,0,0,1,1
 32,Changes in residence,20,0,0,0,0,0,1,0,0
 33,Changing to a new school,20,0,0,0,0,0,0,0,0
-34,Major change in usual type and/or amount of recreation,19,0,0,0,0,0,0,1,1
+34,Major change in usual type and/or amount of recreation,19,0,0,0,0,0,0,0,0
 35,Major change in religious activity (a lot more or a lot less than usual),19,0,0,0,0,0,0,0,0
-36,"Major change in social activities (clubs, movies, visiting, etc.)",18,0,0,0,0,0,0,0,1
+36,"Major change in social activities (clubs, movies, visiting, etc.)",18,0,0,0,0,0,0,0,0
 37,"Taking on a loan (car, tv, freezer, etc.)",17,0,0,0,0,0,0,0,0
 38,Major change in sleeping habits (a lot more or a lot less than usual),16,0,0,0,0,0,0,0,0
 39,Major change in number of family get-togethers,15,0,0,0,0,1,0,0,0
