@@ -113,11 +113,7 @@ plans = [('Grantmaker job', '', (0.77, 0.35)), ('MTS job', '', (0.9, 0.72)), ('A
 
 fig = plt.figure(figsize=(20,16.5), facecolor='white')
 fig.text(.055,.970,'Eight hypothetical sleep scenarios',fontsize=20,fontweight='bold',color='#20323d')
-fig.text(.055,.952,'Shared recorded sleep history, followed by eight simulated 2027 extensions.',fontsize=12,color='#394a59')
-fig.text(.055,.920,'Annotations show 2027 mean simulated scores for three time windows, not probabilities or effects of plans.',fontsize=11,color='#394a59')
-fig.text(.055,.938,'The dashed line marks the start of simulated 2027. Opportunities and times are hypothetical, not confirmed offers or schedules; the patterns are not modeled effects of the stories.',fontsize=12,color='#394a59')
 accent = '#71409a'
-fig.text(.055,.902,'Gray: no recorded data before observed coverage.',fontsize=11,color='#555555')
 for k, (plan, detail, target) in enumerate(plans):
     row, col = divmod(k, 2)
     x, y = .055 + col*.460, .755 - row*.177
