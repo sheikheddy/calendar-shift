@@ -94,9 +94,6 @@ def draw_panel(ax,k,compact=False):
     a[dates.get_indexer(hist_dates)] = hist
     a[dates.get_indexer(future)] = extensions[k]
     im = ax.imshow(a.T,origin='lower',aspect='auto',interpolation='nearest',cmap=cmap,vmin=0,vmax=1,extent=extent)
-    for start, end in [("2024-03-11", "2024-04-10"), ("2025-03-01", "2025-03-30"), ("2026-02-18", "2026-03-20"), ("2027-02-08", "2027-03-10")]:
-        span = ax.axvspan(pd.Timestamp(start), pd.Timestamp(end), facecolor="none", edgecolor="#9138aa", linewidth=1.4, zorder=4)
-        span.set_path_effects([pe.Stroke(linewidth=2.6, foreground="white"), pe.Normal()])
     ax.axvline(boundary,color='white',lw=1.5,ls='--')
     ax.xaxis_date()
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=6 if compact else 3))
@@ -112,7 +109,7 @@ def draw_panel(ax,k,compact=False):
 plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False})
 import matplotlib.patheffects as pe
 import textwrap
-plans = [('Grantmaker job\nHR 31', 'If a grantmaker job substantially changed work hours, an imagined 8:30 am start could clash with the early-March band. HR 31 does not set the hours.', (0.77, 0.35)), ('Startup work\nHR 31', 'If startup work substantially changed your hours, an imagined 4 to 6 pm handoff could clash around August and September; overlap varies later. HR 31 does not set the hours.', (0.9, 0.72)), ('Visiting researcher\nHR 31', 'If a visiting researcher role substantially changed work conditions, imagined 2 to 6 pm calls could clash with the band. Asynchronous work might fit better; HR 31 gives no times.', (0.82, 0.78)), ('Fellowship\nHR 31', 'If a fellowship substantially changed work hours, an imagined 1 to 5 pm commitment could clash in late spring or early summer. HR 31 does not set the hours.', (0.86, 0.625)), ('Family time\nHR 39, 41', 'If a holiday brings a major change in family gatherings, an imagined 6 to 8 am breakfast could clash with the late-year band. HR 39 and 41 give no times.', (0.95, 0.23)), ('Downtown coworking\nHR 32', 'If you move downtown and use a coworking space, imagined 8 to 10 am desk time could clash with the late-year band. HR 32 assumes a change of residence, not times.', (0.94, 0.25)), ('Fitness time\nHR 34', 'If recreation changes substantially and includes noon fitness, it could clash with the band in late August. HR 34 gives no times.', (0.9, 0.5)), ('Community time\nHR 34, 36', 'If recreation and social activities change substantially and include 7 to 9 am community or mentorship plans, they could clash with the late-year band. HR 34 and 36 give no times.', (0.94, 0.25))]
+plans = [('Grantmaker job\nHR 31', 'If a grantmaker job substantially changed work hours, an imagined 8:30 am start could clash with the early-March band. HR 31 does not set the hours.', (0.77, 0.35)), ('Startup work\nHR 31', 'If startup work substantially changed your hours, an imagined 4 to 6 pm handoff could clash around August and September; overlap varies later. HR 31 does not set the hours.', (0.9, 0.72)), ('Visiting researcher\nHR 31', 'If a visiting researcher role substantially changed work conditions, imagined 2 to 6 pm calls could clash with the band. Asynchronous work might fit better; HR 31 gives no times.', (0.82, 0.78)), ('Fellowship\nHR 31', 'If a fellowship substantially changed work hours, an imagined 1 to 5 pm commitment could clash in late spring or early summer. HR 31 does not set the hours.', (0.86, 0.625)), ('Dubai visit\nHR 39, 41', 'If a Dubai visit substantially changes family gatherings, an imagined 6 to 8 am breakfast could clash with the late-year band. HR 39 and 41 give no times.', (0.95, 0.23)), ('Downtown coworking\nHR 32', 'If you move downtown and use a coworking space, imagined 8 to 10 am desk time could clash with the late-year band. HR 32 assumes a change of residence, not times.', (0.94, 0.25)), ('Noon fitness\nHR 34', 'If recreation changes substantially and includes noon fitness, it could clash with the band in late August. HR 34 gives no times.', (0.9, 0.5)), ('Morning community\nHR 34, 36', 'If recreation and social activities change substantially and include 7 to 9 am community or mentorship plans, they could clash with the late-year band. HR 34 and 36 give no times.', (0.94, 0.25))]
 
 fig = plt.figure(figsize=(20,16.5), facecolor='white')
 fig.text(.055,.970,'Eight hypothetical extensions of the sleep history',fontsize=20,fontweight='bold',color='#20323d')
@@ -120,7 +117,7 @@ fig.text(.055,.952,'Shared recorded sleep history, followed by eight simulated 2
 fig.text(.055,.920,'Holmes-Rahe (HR) items were chosen afterwards to illustrate the stories, not as inferred causes or forecasts. A year without an HR event is also possible.',fontsize=11,color='#394a59')
 fig.text(.055,.938,'The dashed line marks the start of simulated 2027. Opportunities and times are hypothetical, not confirmed offers or schedules; the patterns are not modeled effects of the stories.',fontsize=12,color='#394a59')
 accent = '#71409a'
-fig.text(.055,.902,"Purple outlines: approximate Ramadan windows 2024-27 (2027 tentative Feb 8-Mar 9). Gray: no data for Ramadan 2024. Suhoor/iftar timing varies; effects are not modeled.",fontsize=11,color="#713a89")
+fig.text(.055,.902,'Gray: no recorded data before observed coverage.',fontsize=11,color='#555555')
 for k, (plan, detail, target) in enumerate(plans):
     row, col = divmod(k, 2)
     x, y = .055 + col*.460, .755 - row*.177
