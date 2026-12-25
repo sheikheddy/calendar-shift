@@ -63,7 +63,7 @@ hist[nearby.sum(axis=1)<5] = np.nan
 z = np.load('h200-results/switching-state-eight.npz')
 future = pd.date_range('2027-01-01','2027-12-31',freq='D')
 assert np.array_equal(z['dates'].astype('datetime64[D]'), future.values.astype('datetime64[D]'))
-dates = pd.date_range(hist_dates[0], '2027-12-31', freq='D')
+dates = pd.date_range(pd.Timestamp("2024-03-01"), '2027-12-31', freq='D')
 image = np.full((len(dates),96), np.nan)
 image[dates.get_indexer(hist_dates)] = hist
 image[dates.get_indexer(future)] = z['switch']
@@ -94,6 +94,9 @@ def draw_panel(ax,k,compact=False):
     a[dates.get_indexer(hist_dates)] = hist
     a[dates.get_indexer(future)] = extensions[k]
     im = ax.imshow(a.T,origin='lower',aspect='auto',interpolation='nearest',cmap=cmap,vmin=0,vmax=1,extent=extent)
+    for start, end in [("2024-03-11", "2024-04-10"), ("2025-03-01", "2025-03-30"), ("2026-02-18", "2026-03-20"), ("2027-02-08", "2027-03-10")]:
+        span = ax.axvspan(pd.Timestamp(start), pd.Timestamp(end), facecolor="none", edgecolor="#9138aa", linewidth=1.4, zorder=4)
+        span.set_path_effects([pe.Stroke(linewidth=2.6, foreground="white"), pe.Normal()])
     ax.axvline(boundary,color='white',lw=1.5,ls='--')
     ax.xaxis_date()
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=6 if compact else 3))
@@ -117,6 +120,7 @@ fig.text(.055,.952,'Shared recorded sleep history, followed by eight simulated 2
 fig.text(.055,.920,'Holmes-Rahe (HR) items were chosen afterwards to illustrate the stories, not as inferred causes or forecasts. A year without an HR event is also possible.',fontsize=11,color='#394a59')
 fig.text(.055,.938,'The dashed line marks the start of simulated 2027. Opportunities and times are hypothetical, not confirmed offers or schedules; the patterns are not modeled effects of the stories.',fontsize=12,color='#394a59')
 accent = '#71409a'
+fig.text(.055,.902,"Purple outlines: approximate Ramadan windows 2024-27 (2027 tentative Feb 8-Mar 9). Gray: no data for Ramadan 2024. Suhoor/iftar timing varies; effects are not modeled.",fontsize=11,color="#713a89")
 for k, (plan, detail, target) in enumerate(plans):
     row, col = divmod(k, 2)
     x, y = .055 + col*.460, .755 - row*.177
