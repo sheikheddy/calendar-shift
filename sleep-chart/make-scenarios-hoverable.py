@@ -22,7 +22,7 @@ for k in range(8):
         monthly = [float(np.mean(v[future.month == m])) for m in range(1, 13)]
         stats.append([float(np.mean(v)), min(monthly), max(monthly)])
     summaries.append(stats)
-payload = {'dates': [d.strftime('%Y-%m-%d') for d in dates], 'panels': panels, 'summaries': summaries, 'plans': [(p.replace('\n', ' / '), d) for p, d, _ in plans], 'easier': easier}
+payload = {'dates': [d.strftime('%Y-%m-%d') for d in dates], 'panels': panels, 'summaries': summaries, 'plans': [(p, f'2027 mean simulated scores: 06-09 {stats[0][0]:.2f}; 13-17 {stats[1][0]:.2f}; 18-22 {stats[2][0]:.2f}. Not probabilities.') for (p, _, _), stats in zip(plans, summaries)], 'easier': easier}
 img = base64.b64encode(Path('sleep-scenarios-eight-context-2027.png').read_bytes()).decode('ascii')
 data = json.dumps(payload, separators=(',', ':')).replace('</', '<\\/')
 html = r'''<!doctype html>

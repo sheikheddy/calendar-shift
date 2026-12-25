@@ -109,12 +109,12 @@ def draw_panel(ax,k,compact=False):
 plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False})
 import matplotlib.patheffects as pe
 import textwrap
-plans = [('Grantmaker job\nHR 31', 'If a grantmaker job substantially changed work hours, an imagined 8:30 am start could clash with the early-March band. HR 31 does not set the hours.', (0.77, 0.35)), ('MTS job\nHR 31', 'If an MTS job substantially changed your hours, an imagined 4 to 6 pm handoff could clash around August and September; overlap varies later. HR 31 does not set the hours.', (0.9, 0.72)), ('AI lab contract\nHR 31', 'If a contract with an AI lab substantially changed work conditions, imagined 2 to 6 pm calls could clash with the band. Asynchronous work might fit better; HR 31 gives no times.', (0.82, 0.78)), ('Fellowship in London\nHR 31', 'If a fellowship in London substantially changed work hours, an imagined 1 to 5 pm commitment could clash in late spring or early summer. HR 31 does not set the hours.', (0.86, 0.625)), ('Independent research\nHR 31', 'If independent research substantially changed work hours, an imagined 6 to 8 am research block could clash with the late-year band. HR 31 does not set the hours.', (0.95, 0.23)), ('Visiting researcher\nHR 32', 'If a visiting researcher role substantially changed your schedule, an imagined 8 to 10 am research commitment could clash with the late-year band. HR 32 assumes a change of residence, not the role or hours.', (0.94, 0.25)), ('Startup accelerator\nHR 31', 'If a startup accelerator substantially changed work hours, an imagined noon commitment could clash with the band in late August. HR 31 does not set the hours.', (0.9, 0.5)), ('Fellowship in Berkeley\nHR 31', 'If a fellowship in Berkeley became an option, compare its actual commitments with the simulated band. HR 31 gives no times.', (0.94, 0.25))]
+plans = [('Grantmaker job', '', (0.77, 0.35)), ('MTS job', '', (0.9, 0.72)), ('AI lab contract', '', (0.82, 0.78)), ('Fellowship in London', '', (0.86, 0.625)), ('Independent research', '', (0.95, 0.23)), ('Visiting researcher', '', (0.94, 0.25)), ('Startup accelerator', '', (0.9, 0.5)), ('Fellowship in Berkeley', '', (0.94, 0.25))]
 
 fig = plt.figure(figsize=(20,16.5), facecolor='white')
-fig.text(.055,.970,'Eight hypothetical extensions of the sleep history',fontsize=20,fontweight='bold',color='#20323d')
+fig.text(.055,.970,'Eight hypothetical sleep scenarios',fontsize=20,fontweight='bold',color='#20323d')
 fig.text(.055,.952,'Shared recorded sleep history, followed by eight simulated 2027 extensions.',fontsize=12,color='#394a59')
-fig.text(.055,.920,'Holmes-Rahe (HR) items were chosen afterwards to illustrate the stories, not as inferred causes or forecasts. A year without an HR event is also possible.',fontsize=11,color='#394a59')
+fig.text(.055,.920,'Annotations show 2027 mean simulated scores for three time windows, not probabilities or effects of plans.',fontsize=11,color='#394a59')
 fig.text(.055,.938,'The dashed line marks the start of simulated 2027. Opportunities and times are hypothetical, not confirmed offers or schedules; the patterns are not modeled effects of the stories.',fontsize=12,color='#394a59')
 accent = '#71409a'
 fig.text(.055,.902,'Gray: no recorded data before observed coverage.',fontsize=11,color='#555555')
@@ -126,20 +126,21 @@ for k, (plan, detail, target) in enumerate(plans):
     ax.set_title('Scenario '+str(k+1)+'  |  '+plan.split('\n')[0],loc='left',fontsize=13,fontweight='bold',color='#20323d')
     if col == 0: ax.set_ylabel('Hour',fontsize=10)
     label_x = x + .304
-    fig.text(label_x,y+.114,plan.split('\n')[-1],fontsize=13,fontweight='bold',color=accent,va='top',linespacing=1.15)
-    detail = '\n'.join(textwrap.wrap(detail.replace('\n',' '), width=27))
+    fig.text(label_x,y+.114,'2027 mean score',fontsize=13,fontweight='bold',color=accent,va='top')
+    m = [float(np.mean(extensions[k,:,lo:hi])) for lo,hi in [(24,36),(52,68),(72,88)]]
+    detail = f'06-09: {m[0]:.2f}\n13-17: {m[1]:.2f}\n18-22: {m[2]:.2f}'
     fig.text(label_x,y+.079,detail,fontsize=11.2,color='#394a59',va='top',linespacing=1.32)
-    ax.plot(*target,transform=ax.transAxes,marker='o',markersize=5,markerfacecolor='white',markeredgecolor=accent,markeredgewidth=1.0,zorder=6)
-    link = ax.annotate('',xy=target,xycoords='axes fraction',xytext=(label_x-.006,y+.057),textcoords=fig.transFigure,arrowprops=dict(arrowstyle='->',color=accent,lw=1.7,mutation_scale=14,connectionstyle='arc3,rad=.10',shrinkA=0,shrinkB=3),annotation_clip=False)
-    link.arrow_patch.set_path_effects([pe.Stroke(linewidth=3.5,foreground='white'),pe.Normal()])
+
+
+
 cax = fig.add_axes([.971,.224,.010,.649])
 fig.colorbar(im,cax=cax,label='Observed fraction / simulated score')
-fig.text(.055,.175,'Arrows indicate approximate features; bands are 14-day-smoothed scores, not exact sleep intervals. 0 and 24 meet at midnight.',fontsize=11,color='#394a59')
-fig.text(.055,.158,'HR bits: 1 assumed, others 0 by design; HR38 describes more or less sleep, not just timing. Hypothetical duty overlaps are tension, not probabilities; plans and bits were not model inputs.',fontsize=11,color='#8c3927')
+fig.text(.055,.175,'Window means average all 15-minute scores in each window across the 2027 draw. Bands are 14-day-smoothed, not exact sleep intervals.',fontsize=11,color='#394a59')
+fig.text(.055,.158,'Scores are descriptive, not probabilities; plans and hypothetical hours were not model inputs.',fontsize=11,color='#8c3927')
 fig.text(.055,.141,'Travel and time-zone response were not simulated; a move requires a destination, date and clock conversion.',fontsize=11,color='#394a59')
 fig.text(.055,.124,'These are synthetic draws, not observed future stages or scenario probabilities; year-ahead skill is unvalidated.',fontsize=11,color='#394a59')
 fig.text(.055,.107,'Velocity-switching prototype has no separate instantaneous jump component; it underperformed the static baseline on four overlapping 90-day holdouts.',fontsize=11,color='#8c3927')
-fig.text(.055,.090,'HR event key and full 43-bit vectors: holmes-rahe-event-vectors-context.csv | Source: stress.org/self-assessments/holmes-rahe-life-stress-inventory/',fontsize=11,color='#394a59')
+fig.text(.055,.090,'Early = 06-09; afternoon = 13-17; evening = 18-22. Higher scores reflect more simulated sleep-band intensity.',fontsize=11,color='#394a59')
 fig.savefig('sleep-scenarios-eight-context-2027.png',dpi=160,facecolor='white')
 fig.savefig('sleep-scenarios-eight-context-2027.svg',facecolor='white')
 print('saved direct callouts')
