@@ -109,23 +109,23 @@ def draw_panel(ax,k,compact=False):
 plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False})
 import matplotlib.patheffects as pe
 import textwrap
-plans = [('Regular work start\nHR 31', 'Change work hours, then adopt an early start. The spring band drifts: fixed starts may clash, while flexible hours could fit.', (0.8, 0.68)), ('Change residence\nHR 32', 'Move, then arrange fixed 16-18 duties. The late-year ~16-24 band may clash. HR32 specifies neither time nor destination.', (0.93, 0.8)), ('Fixed collaboration\nHR 31', 'Reorganize collaboration, then fix 14-18 calls. The ~14-22 band may clash; async could fit. HR31 specifies no times.', (0.82, 0.78)), ('Start schooling\nHR 27', 'Enroll, then attend fixed 13-17 classes. The spring ~12-20 band may clash. HR27 can also mean leaving school.', (0.86, 0.68)), ('Family holiday\nHR 39, 41', 'Plan a holiday, then increase family gatherings with a 06-08 breakfast. The late ~0-8 band may clash; HR39/41 give no times.', (0.95, 0.23)), ('Change home conditions\nHR 28', 'Change living conditions, then take fixed 08-10 duties. The late ~02-10 band may clash; HR28 gives no times.', (0.94, 0.25)), ('Financial recovery\nHR 16', 'Finances improve, then arrange daytime appointments. The daytime band may clash. HR16 implies no appointments.', (0.9, 0.5)), ('Earlier social plans\nHR 34, 36', 'Change recreation, then fix 07-09 social plans. The late ~0-10 band may clash; HR34/36 give no times.', (0.94, 0.25))]
+plans = [('Regular work start\nHR 31', 'Imagine starting work early after changing your hours. As the spring band drifts, a fixed start could clash; flexible hours might fit better.', (0.8, 0.68)), ('Change residence\nHR 32', 'After a move, duties from 4 to 6 pm could clash with the late-year band. HR 32 does not say when or where the move happens.', (0.93, 0.8)), ('Fixed collaboration\nHR 31', 'If collaboration involves calls from 2 to 6 pm, they could clash with the band. Asynchronous work might fit better; HR 31 gives no times.', (0.82, 0.78)), ('Start schooling\nHR 27', 'If you enroll in classes from 1 to 5 pm, they could clash with the spring band. HR 27 also covers leaving school.', (0.86, 0.68)), ('Family holiday\nHR 39, 41', 'A holiday with family breakfasts from 6 to 8 am could clash with the late-year band. HR 39 and 41 do not specify times.', (0.95, 0.23)), ('Change home conditions\nHR 28', 'After a change at home, duties from 8 to 10 am could clash with the late-year band. HR 28 does not specify times.', (0.94, 0.25)), ('Financial recovery\nHR 16', 'If finances improve, daytime appointments could clash with the band. HR 16 itself does not imply any appointments.', (0.9, 0.5)), ('Earlier social plans\nHR 34, 36', 'If recreation shifts to social plans from 7 to 9 am, they could clash with the late-year band. HR 34 and 36 give no times.', (0.94, 0.25))]
 
 fig = plt.figure(figsize=(20,16.5), facecolor='white')
 fig.text(.055,.970,'Eight hypothetical extensions of the sleep history',fontsize=20,fontweight='bold',color='#20323d')
-fig.text(.055,.952,'Shared start: recorded late/drifting history; current fixed schedule unverified | dashed line = simulated 2027',fontsize=12,color='#394a59')
-fig.text(.055,.920,'HR IDs are post-hoc narrative choices, not inferred causes or forecasts; HR-none remains a possible 2027 assumption.',fontsize=11,color='#394a59')
-fig.text(.055,.938,'Each branch proposes hypothetical steps to a different situation; paired bands are not effects of those steps.',fontsize=12,color='#394a59')
+fig.text(.055,.952,'Shared recorded sleep history, followed by eight simulated 2027 extensions.',fontsize=12,color='#394a59')
+fig.text(.055,.920,'Holmes-Rahe (HR) items were chosen afterwards to illustrate the stories, not as inferred causes or forecasts. A year without an HR event is also possible.',fontsize=11,color='#394a59')
+fig.text(.055,.938,'The dashed line marks the start of simulated 2027. No current fixed schedule is verified; the patterns are not modeled effects of the stories.',fontsize=12,color='#394a59')
 accent = '#71409a'
 for k, (plan, detail, target) in enumerate(plans):
     row, col = divmod(k, 2)
     x, y = .055 + col*.460, .755 - row*.177
     ax = fig.add_axes([x,y,.275,.118])
     im = draw_panel(ax,k,compact=True)
-    ax.set_title('Scenario '+str(k+1)+'  |  2027 simulated',loc='left',fontsize=13,fontweight='bold',color='#20323d')
+    ax.set_title('Scenario '+str(k+1)+'  |  '+plan.split('\n')[0],loc='left',fontsize=13,fontweight='bold',color='#20323d')
     if col == 0: ax.set_ylabel('Hour',fontsize=10)
     label_x = x + .304
-    fig.text(label_x,y+.114,plan,fontsize=13,fontweight='bold',color=accent,va='top',linespacing=1.15)
+    fig.text(label_x,y+.114,plan.split('\n')[-1],fontsize=13,fontweight='bold',color=accent,va='top',linespacing=1.15)
     detail = '\n'.join(textwrap.wrap(detail.replace('\n',' '), width=27))
     fig.text(label_x,y+.079,detail,fontsize=11.2,color='#394a59',va='top',linespacing=1.32)
     ax.plot(*target,transform=ax.transAxes,marker='o',markersize=5,markerfacecolor='white',markeredgecolor=accent,markeredgewidth=1.0,zorder=6)
