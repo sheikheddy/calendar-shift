@@ -122,7 +122,7 @@ for k, (plan, detail, target) in enumerate(plans):
     ax.set_title('Scenario '+str(k+1)+'  |  '+plan.split('\n')[0],loc='left',fontsize=13,fontweight='bold',color='#20323d')
     if col == 0: ax.set_ylabel('Hour',fontsize=10)
     label_x = x + .304
-    fig.text(label_x,y+.114,'AI 2040 match (tentative)',fontsize=13,fontweight='bold',color=accent,va='top')
+    fig.text(label_x,y+.114,'AI 2040 branch',fontsize=13,fontweight='bold',color=accent,va='top')
     detail = [
         'Plan B-kinetic:\nfund de-escalation;\nif grants are flexible',
         'Plan D:\nrapid safety work;\nif MTS has access',
