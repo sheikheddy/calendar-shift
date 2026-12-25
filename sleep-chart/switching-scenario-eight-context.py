@@ -109,7 +109,7 @@ def draw_panel(ax,k,compact=False):
 plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False})
 import matplotlib.patheffects as pe
 import textwrap
-plans = [('Grantmaker job', '', (0.77, 0.35)), ('MTS job', '', (0.9, 0.72)), ('AI lab contract', '', (0.82, 0.78)), ('Fellowship in London', '', (0.86, 0.625)), ('Independent research', '', (0.95, 0.23)), ('Visiting researcher', '', (0.94, 0.25)), ('Startup accelerator', '', (0.9, 0.5)), ('Fellowship in Berkeley', '', (0.94, 0.25))]
+plans = [('Grantmaker job', '', (0.77, 0.35)), ('MTS job', '', (0.9, 0.72)), ('AI lab contract', '', (0.82, 0.78)), ('Fellowship in London', '', (0.86, 0.625)), ('Independent research', '', (0.95, 0.23)), ('Visiting affiliation', '', (0.94, 0.25)), ('Startup accelerator', '', (0.9, 0.5)), ('Fellowship in Berkeley', '', (0.94, 0.25))]
 
 fig = plt.figure(figsize=(20,16.5), facecolor='white')
 fig.text(.055,.970,'Eight hypothetical sleep scenarios',fontsize=20,fontweight='bold',color='#20323d')
