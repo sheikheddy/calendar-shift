@@ -23,3 +23,23 @@ node_modules/
 
 # Claude
 .claude/
+
+# Credentials and tokens
+*token*.json
+*token*.json.*
+
+# Local working directories and generated output
+scratchpad/
+output/
+charts/
+Library/
+
+# Calendar exports
+*.ics
+
+# Keep generated sleep charts and local inputs private
+/sleep-chart/sleep-scenarios-eight-context-2027.png
+/sleep-chart/sleep-scenarios-eight-context-2027.svg
+/sleep-chart/sleep-scenarios-eight-hoverable.html
+/sleep-chart/**/*.npz
+/sleep-chart/Sleep Analysis*.csv
